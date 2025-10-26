@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotivateMe - Your Goal Achievement Companion</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <i class="fas fa-rocket"></i>
+                    MotivateMe
+                </h1>
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-label">Level</span>
+                        <span class="stat-value" id="userLevel">1</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">XP</span>
+                        <span class="stat-value" id="userXP">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Streak</span>
+                        <span class="stat-value" id="userStreak">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="levelProgress"></div>
+                </div>
+                <span class="progress-text" id="progressText">0 / 100 XP to next level</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Quick Stats Dashboard -->
+            <section class="dashboard">
+                <div class="dashboard-card">
+                    <div class="card-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="totalTasks">0</h3>
+                        <p>Total Tasks</p>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="completedTasks">0</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="currentStreak">0</h3>
+                        <p>Day Streak</p>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <div class="card-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="totalAchievements">0</h3>
+                        <p>Achievements</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Task Creation Section -->
+            <section class="task-creation">
+                <div class="section-header">
+                    <h2><i class="fas fa-plus-circle"></i> Add New Task</h2>
+                </div>
+                <form class="task-form" id="taskForm">
+                    <div class="form-row">
+                        <input type="text" id="taskInput" placeholder="What do you want to accomplish?" maxlength="100" required>
+                        <select id="taskCategory">
+                            <option value="exercise">🏃‍♂️ Exercise</option>
+                            <option value="study">📚 Study</option>
+                            <option value="health">🍎 Health</option>
+                            <option value="work">💼 Work</option>
+                            <option value="personal">🎯 Personal</option>
+                            <option value="other">📝 Other</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <select id="taskDifficulty">
+                            <option value="easy">Easy (10 XP)</option>
+                            <option value="medium">Medium (25 XP)</option>
+                            <option value="hard">Hard (50 XP)</option>
+                        </select>
+                        <input type="date" id="taskDueDate">
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-plus"></i> Add Task
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Pomodoro Timer Section -->
+            <section class="pomodoro-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-clock"></i> Focus Timer</h2>
+                </div>
+                <div class="pomodoro-timer">
+                    <div class="timer-display">
+                        <div class="timer-circle">
+                            <svg class="timer-svg" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" class="timer-bg"></circle>
+                                <circle cx="50" cy="50" r="45" class="timer-progress" id="timerProgress"></circle>
+                            </svg>
+                            <div class="timer-text">
+                                <span class="timer-time" id="timerTime">25:00</span>
+                                <span class="timer-label" id="timerLabel">Focus Time</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timer-controls">
+                        <button class="timer-btn" id="startTimer">
+                            <i class="fas fa-play"></i> Start
+                        </button>
+                        <button class="timer-btn" id="pauseTimer">
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button class="timer-btn" id="resetTimer">
+                            <i class="fas fa-refresh"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks List Section -->
+            <section class="tasks-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-list-check"></i> Your Tasks</h2>
+                    <div class="filter-controls">
+                        <select id="filterCategory">
+                            <option value="all">All Categories</option>
+                            <option value="exercise">Exercise</option>
+                            <option value="study">Study</option>
+                            <option value="health">Health</option>
+                            <option value="work">Work</option>
+                            <option value="personal">Personal</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <select id="filterStatus">
+                            <option value="all">All Tasks</option>
+                            <option value="pending">Pending</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="tasks-container" id="tasksContainer">
+                    <!-- Tasks will be dynamically inserted here -->
+                </div>
+            </section>
+
+            <!-- Achievements Section -->
+            <section class="achievements-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-medal"></i> Achievements</h2>
+                </div>
+                <div class="achievements-grid" id="achievementsGrid">
+                    <!-- Achievements will be dynamically inserted here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Motivational Quote Modal -->
+        <div class="modal" id="motivationModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-quote-left"></i> Daily Motivation</h3>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p class="quote-text" id="quoteText"></p>
+                    <p class="quote-author" id="quoteAuthor"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Animation -->
+        <div class="success-animation" id="successAnimation">
+            <div class="success-content">
+                <i class="fas fa-check-circle"></i>
+                <span class="success-text">Task Completed!</span>
+                <span class="xp-gained" id="xpGained">+25 XP</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
